@@ -68,6 +68,8 @@ h3{font-size:18px;line-height:1.25;margin:20px 0 4px}
 .park{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .park b{display:block;line-height:1.25}
 .park a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
+.vet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.vet b{display:block;line-height:1.25}.vet a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap}
 .P{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#0b4fd0;color:#fff;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px #0007}
 .dots{padding-left:20px;list-style:disc}.dots li{padding:3px 0}
 details{border-top:1px solid var(--line);margin-top:18px;padding-top:8px}
@@ -126,7 +128,7 @@ summary{cursor:pointer;font-weight:600;min-height:36px}
   <ul id="list"></ul>
   <details><summary>Da dove vengono i dati</summary>
    <p>Parchi, parcheggi e fontanelle vengono da OpenStreetMap. Alcuni luoghi e le esperienze dei visitatori vengono da Google Maps, le regole dai regolamenti comunali quando li ho trovati. Dati raccolti il 1° gennaio 2027.</p>
-   <p>Il regolamento di Iglesias del 2025 parla anche di recinti comunali per cani, i "galoppatoi", ma non dice dove sono. Puoi chiederlo all'ufficio Benessere animale: 0781 274350.</p>
+   <p>Per Iglesias puoi chiedere conferme all'ufficio Benessere animale del Comune: 0781 274350.</p>
    <p>La tua posizione serve solo a ordinare l'elenco e resta nel browser.</p>
   </details>
  </section>
@@ -153,6 +155,9 @@ summary{cursor:pointer;font-weight:600;min-height:36px}
   <div class="warn"><h3>Se sembra un colpo di calore</h3>
   <p>Affanno forte, barcollamento, gengive molto rosse: porta il cane all'ombra, bagnalo con acqua fresca ma non ghiacciata e vai subito dal veterinario.</p>
   <p>Salva in rubrica il numero del tuo veterinario e di una clinica aperta la notte.</p></div>
+  <h3>Veterinari in zona</h3>
+  <p>Telefona sempre prima di partire. Numeri presi da Google Maps il 1° gennaio 2027.</p>
+  <ul id="vets"></ul>
   <h3>Fonti</h3>
   <ul class="dots small"><li><a href="https://www.vet33.it/cronaca/4329/aggressioni-canine-prorogata-l-ordinanza-le-regole-restano-in-vigore-fino-al-2027.html" target="_blank" rel="noopener">Vet33, proroga dell'ordinanza sui cani</a></li><li><a href="https://www.greenme.it/?p=1147228" target="_blank" rel="noopener">GreenMe, processionaria e cani</a></li><li><a href="https://www.unionesarda.it/salute/cani-a-passeggio-i-rischi-della-bella-stagione-it1wya0s" target="_blank" rel="noopener">L'Unione Sarda, i rischi della bella stagione</a></li><li><a href="https://www.quotidiano.net/benessere/come-proteggere-animali-caldo-013689fb" target="_blank" rel="noopener">Quotidiano Nazionale, animali e caldo</a></li><li><a href="https://www.quotidiano.net/benessere/liberiamo-subito-fido-dagli-ospiti-67c2190f" target="_blank" rel="noopener">Quotidiano Nazionale, parassiti e pappataci</a></li></ul>
   <p class="small">Gli altri suggerimenti sono di buon senso. Per la salute del cane vale sempre il parere del veterinario.</p>
@@ -163,7 +168,7 @@ summary{cursor:pointer;font-weight:600;min-height:36px}
  <div id="hint" role="status" hidden></div></div>
 </div>
 <script src="leaflet/leaflet.js"></script>
-<script src="dati.js"></script>
+<script src="dati.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -174,6 +179,8 @@ const CAT={free:{n:'Area cani',d:'Recinto dove il cane può stare senza guinzagl
  ask:{n:'Da verificare',d:'Non ho trovato una regola scritta su questo parco. Controlla i cartelli; se i cani sono ammessi, vanno al guinzaglio.'},
  no:{n:'Niente cani',d:'Segnalato come non accessibile ai cani.'}};
 const IGR=['Museruola sempre con sé, da mettere se serve o se la chiedono gli agenti.','Bisogni da raccogliere e da lavare con acqua.','Niente bisogni nelle aree gioco e a meno di 10 metri da scuole e strutture sanitarie.'];
+const VET=[['Clinica Karel, Monserrato','aperta 24 ore su 24 secondo Google Maps','070 566037'],['Clinica Santa Chiara, Iglesias','via Fadda','0781 22588'],['Lucia Ledda, Iglesias','via Fratelli Cairoli 78','0781 33630'],['Centro Veterinario Sulcitano, Iglesias','via Marco Polo 23','329 3768385'],['Ambulatorio veterinario, Carbonia','via Eugenio Curiel 10','0781 62189'],['Ambulatorio Viglietti e Piazza, Carloforte','via XX Settembre 119','0781 857187'],['Ambulatorio associato, Santadi','via Alghero 17','0781 955647']];
+$('vets').innerHTML=VET.map(v=>`<li class="vet"><span><b>${esc(v[0])}</b><span class="small">${esc(v[1])}</span></span><a href="tel:+39${v[2].replace(/ /g,'')}">${v[2]}</a></li>`).join('');
 const COMUNI=['Buggerru','Calasetta','Carbonia','Carloforte','Domusnovas','Fluminimaggiore','Giba','Gonnesa','Iglesias','Masainas','Musei','Narcao','Nuxis','Perdaxius','Piscinas','Portoscuso','San Giovanni Suergiu','Santadi',"Sant'Anna Arresi","Sant'Antioco",'Teulada','Tratalias','Villamassargia','Villaperuccio'];
 COMUNI.forEach(c=>$('town').add(new Option(c,c)));
 let me=null,cat='all',sel=null,last='list';
@@ -252,7 +259,7 @@ function open(p){
  <a class="go" href="${gm(p.y,p.x)}" target="_blank" rel="noopener">Portami qui con Google Maps</a>
  <a class="alt" href="${am(p.y,p.x)}" target="_blank" rel="noopener">Apri in Mappe di Apple</a>
  <h3>Dove parcheggiare</h3>
- ${pk.length?pk.map((x,i)=>`<div class="park"><span class="P" aria-hidden="true">P</span><span><b>${esc(x.n)}</b><span class="small">${near(x)}${x.f?', '+x.f:''}</span></span><a href="${gm(x.y,x.x)}" target="_blank" rel="noopener" aria-label="Portami al parcheggio ${i+1}, ${esc(x.n)}">Vai</a></div>`).join('')+'<p class="small">Tariffe indicate solo dove OpenStreetMap le riporta: leggi i cartelli.</p>':'<p>OpenStreetMap non segna parcheggi qui vicino. Cerca posto lungo la strada, senza bloccare accessi e cancelli.</p>'}
+ ${pk.length?pk.map((x,i)=>`<div class="park"><span class="P" aria-hidden="true">P</span><span><b>${esc(x.n)}</b><span class="small">${near(x)}${x.f?', '+x.f:''}</span></span><a href="${gm(x.y,x.x)}" target="_blank" rel="noopener" aria-label="Portami al parcheggio ${i+1}, ${esc(x.n)}">Vai</a></div>`).join('')+'<p class="small">Tariffe indicate solo dove OpenStreetMap le riporta: leggi i cartelli.</p>':`<p>${p.t?esc(p.t):'OpenStreetMap non segna parcheggi qui vicino. Cerca posto lungo la strada, senza bloccare accessi e cancelli.'}</p>`}
  ${h.length?'<p>Acqua nelle vicinanze: le gocce azzurre sulla mappa. Controlla che sia potabile.</p>':''}
  ${rules.length?`<h3>Regole</h3><ul class="dots">${rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
  <h3>Fonti</h3><ul class="dots small">${src.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ul>`;
